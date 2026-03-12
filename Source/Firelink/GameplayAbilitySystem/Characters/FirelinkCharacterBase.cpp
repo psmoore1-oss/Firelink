@@ -112,14 +112,21 @@ TArray<FGameplayAbilitySpecHandle> AFirelinkCharacterBase::GrantAbilities(
 	for (TSubclassOf<UGameplayAbility> Ability : AbilitiesToGrant)
 	{
 		int32 InputID = -1;
+		bool ShouldActivate = false;
 		if (const UFirelinkGameplayAbility* FirelinkAbilityCDO = GetDefault<UFirelinkGameplayAbility>(Ability))
 		{
 			InputID = static_cast<int32>(FirelinkAbilityCDO->AbilityInputID);
+			ShouldActivate = FirelinkAbilityCDO->AutoActivateWhenGranted;
 		}
 		
 		FGameplayAbilitySpecHandle SpecHandle =   AbilitySystemComponent ->GiveAbility(FGameplayAbilitySpec(
 			Ability, 1,InputID, this));
 		AbilityHandles.Add(SpecHandle);
+		
+		if (ShouldActivate)
+		{
+			AbilitySystemComponent->TryActivateAbility(SpecHandle);
+		}
 	}
 	
 	
