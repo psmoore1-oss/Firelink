@@ -9,6 +9,14 @@ UFirelinkGameplayAbility::UFirelinkGameplayAbility()
 	ActivationBlockedTags.AddTag(FGameplayTag::RequestGameplayTag("State.Dead"));
 }
 
+void UFirelinkGameplayAbility::SetAbilityLevel(int32 NewLevel)
+{
+	if (FGameplayAbilitySpec* AbilitySpec = GetCurrentAbilitySpec())
+	{
+		AbilitySpec->Level = NewLevel;
+	}
+}
+
 bool UFirelinkGameplayAbility::HasPC() const
 {
 	const APawn* PawnObject = Cast<APawn>(GetAvatarActorFromActorInfo());

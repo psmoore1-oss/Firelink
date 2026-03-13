@@ -100,7 +100,7 @@ UAbilitySystemComponent* AFirelinkCharacterBase::GetAbilitySystemComponent() con
 }
 
 TArray<FGameplayAbilitySpecHandle> AFirelinkCharacterBase::GrantAbilities(
-	TArray<TSubclassOf<UGameplayAbility>> AbilitiesToGrant)
+	TArray<TSubclassOf<UGameplayAbility>> AbilitiesToGrant, const int32 Level)
 {
 	if (!AbilitySystemComponent || !HasAuthority())
 	{
@@ -120,7 +120,8 @@ TArray<FGameplayAbilitySpecHandle> AFirelinkCharacterBase::GrantAbilities(
 		}
 		
 		FGameplayAbilitySpecHandle SpecHandle =   AbilitySystemComponent ->GiveAbility(FGameplayAbilitySpec(
-			Ability, 1,InputID, this));
+			Ability, Level, InputID, this
+		));
 		AbilityHandles.Add(SpecHandle);
 		
 		if (ShouldActivate)
